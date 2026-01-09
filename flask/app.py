@@ -21,9 +21,8 @@ def home():
 
 @app.route('/predict',methods=['POST'])
 def predict():
-    '''
-    For rendering results on HTML GUI
-    '''
+
+    # connecting to index.html and displaying the prediction
     float_features = [float(x) for x in request.form.values()]
     final_features = [np.array(float_features)]
     prediction = model.predict( sc.transform(final_features) )
